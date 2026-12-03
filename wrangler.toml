@@ -13,7 +13,7 @@ directory = "./site"
 # Kho lưu giá mới nhất.
 [[kv_namespaces]]
 binding = "PRICES"
-id = "ĐIỀN_ID_SAU_KHI_TẠO_KV"
+id = "de1e74f632804ccfae580c238fb0f122"
 
 # Tự chạy cập nhật giá mỗi 15 phút.
 [triggers]
