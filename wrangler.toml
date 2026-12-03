@@ -1,0 +1,20 @@
+# Cấu hình Cloudflare cho cả trang web và phần lấy giá.
+# CHƯA triển khai. Trước khi triển khai phải thay "ĐIỀN_ID_SAU_KHI_TẠO_KV" bằng mã thật
+# của kho KV (tạo trên trang Cloudflare, sẽ có hướng dẫn từng bước ở Giai đoạn 9).
+
+name = "gia-xang-vn"
+main = "worker/src/index.js"
+compatibility_date = "2025-09-01"
+
+# Trang web (thư mục site/) được phục vụ chung với worker.
+[assets]
+directory = "./site"
+
+# Kho lưu giá mới nhất.
+[[kv_namespaces]]
+binding = "PRICES"
+id = "ĐIỀN_ID_SAU_KHI_TẠO_KV"
+
+# Tự chạy cập nhật giá mỗi 15 phút.
+[triggers]
+crons = ["*/15 * * * *"]
