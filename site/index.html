@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0a">
+<meta name="description" content="Giá xăng dầu bán lẻ hôm nay ở Việt Nam, tự cập nhật khi có giá mới.">
+<title>Giá xăng VN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@400;500&display=swap">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="dot" aria-hidden="true"></span><span>Giá xăng VN</span></div>
+    <div id="checked" aria-live="polite"></div>
+  </header>
+
+  <p id="notice" role="status" hidden></p>
+
+  <div class="heading">
+    <h1>Giá xăng dầu hôm nay</h1>
+    <p class="unit">Đơn vị: đồng/lít</p>
+  </div>
+
+  <div class="board">
+    <div class="cols" aria-hidden="true"><div>Loại</div><div>Vùng 1</div><div>Vùng 2</div></div>
+    <ul id="rows" aria-label="Bảng giá xăng dầu"></ul>
+  </div>
+
+  <footer>
+    <div>
+      <div>Vùng 2 là khu vực xa kho đầu mối, giá thường cao hơn vùng 1 khoảng 2%.</div>
+      <div id="changed"></div>
+    </div>
+    <div>
+      <div>Nguồn dữ liệu: <a href="https://webgia.com/gia-xang-dau/petrolimex/" rel="noopener noreferrer">Webgia (giá bán lẻ Petrolimex)</a>. Trang tự kiểm tra giá mới mỗi 15 phút.</div>
+      <div id="source-time"></div>
+    </div>
+  </footer>
+</div>
+<noscript><p class="noscript">Trang cần bật JavaScript để hiển thị giá.</p></noscript>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
