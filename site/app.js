@@ -53,17 +53,12 @@ function render(record, fetchFailed) {
       shownKey = key;
     }
     $('checked').textContent = 'Kiểm tra lần cuối ' + formatTime(record.checkedAt);
-    const t = record.sourceUpdatedAtText;
-    $('source-time').textContent = t
-      ? 'Trang nguồn ghi: ' + t.charAt(0).toLowerCase() + t.slice(1)
-      : '';
     $('changed').textContent = record.priceChangedAt
       ? 'Giá hiện tại được hệ thống ghi nhận từ ' + formatTime(record.priceChangedAt)
       : '';
   } else if (!shownRecord) {
     $('rows').replaceChildren();
     $('checked').textContent = '';
-    $('source-time').textContent = '';
     $('changed').textContent = '';
   }
 }
