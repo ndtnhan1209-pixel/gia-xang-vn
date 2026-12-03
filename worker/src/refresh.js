@@ -7,8 +7,8 @@
 import { parseFuelTable } from './parse.js';
 
 export const SOURCE = {
-  name: 'Webgia (Petrolimex)',
-  url: 'https://webgia.com/gia-xang-dau/petrolimex/',
+  name: 'PVOIL',
+  url: 'https://www.pvoil.com.vn/tin-gia-xang-dau',
 };
 
 export const KEY = 'prices';
@@ -18,8 +18,10 @@ const MAX_PAGE_CHARS = 2_000_000; // trang lớn bất thường thì bỏ, khô
 export async function fetchPage(url, fetchImpl = fetch) {
   const res = await fetchImpl(url, {
     headers: {
-      'User-Agent': 'GiaXangVN/1.0 (kiem tra gia 15 phut/lan)',
-      Accept: 'text/html',
+      'User-Agent':
+        'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
+      Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      'Accept-Language': 'vi-VN,vi;q=0.9,en-US;q=0.8,en;q=0.7',
     },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
