@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0a">
+<meta name="description" content="Tính tiền xăng: số tiền đổ được bao nhiêu lít, đổ bao nhiêu lít hết bao nhiêu tiền, đi được bao nhiêu km, theo giá xăng hôm nay.">
+<title>Tính tiền xăng | Giá xăng VN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@400;500&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="dot" aria-hidden="true"></span><span>Giá xăng VN</span></div>
+    <nav class="menu" aria-label="Menu chính">
+      <a href="/">Giá hôm nay</a>
+      <a href="/tinh-tien-xang/" aria-current="page">Tính tiền xăng</a>
+    </nav>
+  </header>
+
+  <p id="notice" role="status" hidden></p>
+
+  <div class="heading">
+    <h1>Tính tiền xăng</h1>
+    <p class="unit">Tính theo giá xăng dầu hôm nay. Kết quả chỉ để tham khảo.</p>
+  </div>
+
+  <section class="calc" aria-label="Chọn loại xăng">
+    <div class="field">
+      <label for="fuel">Loại xăng dầu</label>
+      <select id="fuel" disabled></select>
+    </div>
+    <div class="field">
+      <label for="region">Vùng</label>
+      <select id="region" disabled>
+        <option value="region1">Vùng 1</option>
+        <option value="region2">Vùng 2</option>
+      </select>
+    </div>
+    <p id="price-line" class="price-line"></p>
+    <div class="field">
+      <label for="consumption">Xe tốn bao nhiêu lít cho 100 km? (không bắt buộc)</label>
+      <input id="consumption" type="text" inputmode="decimal" autocomplete="off" placeholder="ví dụ 2,2 (xe máy) hoặc 7 (ô tô)">
+    </div>
+  </section>
+
+  <section class="calc" aria-labelledby="t1">
+    <h2 id="t1">Có số tiền, đổ được bao nhiêu lít?</h2>
+    <div class="field">
+      <label for="money">Số tiền (đồng)</label>
+      <input id="money" type="text" inputmode="numeric" autocomplete="off" placeholder="ví dụ 50.000">
+    </div>
+    <p id="out-liters" class="result" aria-live="polite"></p>
+    <p id="out-km1" class="result sub" aria-live="polite"></p>
+  </section>
+
+  <section class="calc" aria-labelledby="t2">
+    <h2 id="t2">Đổ bao nhiêu lít thì hết bao nhiêu tiền?</h2>
+    <div class="field">
+      <label for="liters">Số lít</label>
+      <input id="liters" type="text" inputmode="decimal" autocomplete="off" placeholder="ví dụ 3,5">
+    </div>
+    <p id="out-money" class="result" aria-live="polite"></p>
+    <p id="out-km2" class="result sub" aria-live="polite"></p>
+  </section>
+
+  <footer>
+    <div>
+      <div id="source-line"></div>
+    </div>
+    <div>
+      <div>Giá thực tế tại cây xăng có thể khác đôi chút tùy cửa hàng và thời điểm.</div>
+    </div>
+  </footer>
+</div>
+<noscript><p class="noscript">Trang cần bật JavaScript để tính.</p></noscript>
+<script type="module" src="/tinh-tien-xang/app.js"></script>
+</body>
+</html>
